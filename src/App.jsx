@@ -1,17 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import ExperimentForm from './components/ExperimentForm';
 
 function App() {
-  const [experiments, setExperiments] = useState(() => {
-    const saved = localStorage.getItem('experiments');
-    return saved ? JSON.parse(saved) : [];
-  });
+  const [experiments, setExperiments] = useState([]);
   const [filter, setFilter] = useState('Все');
-
-  // Сохранение в localStorage при изменении списка
-  useEffect(() => {
-    localStorage.setItem('experiments', JSON.stringify(experiments));
-  }, [experiments]);
 
   const addExperiment = (name, status) => {
     setExperiments([...experiments, { id: Date.now(), name, status }]);
@@ -30,7 +22,7 @@ function App() {
       <ExperimentForm onAdd={addExperiment} />
       
       <div style={{ margin: '15px 0' }}>
-        <label>Фильтр по статусу: </label>
+        <label>Фильтр: </label>
         <select value={filter} onChange={(e) => setFilter(e.target.value)}>
           <option value="Все">Все</option>
           <option value="План">План</option>
@@ -39,7 +31,7 @@ function App() {
         </select>
       </div>
 
-      <p>Завершённых экспериментов: <strong>{completedCount}</strong></p>
+      <p>Завершённых: <strong>{completedCount}</strong></p>
 
       <ul>
         {filtered.map((exp) => (
@@ -52,4 +44,5 @@ function App() {
     </div>
   );
 }
+
 export default App;
